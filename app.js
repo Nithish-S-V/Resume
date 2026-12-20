@@ -3,106 +3,106 @@ const SHOWCASE_ITEMS = [
     title: "Demand Planning Consolidated Report",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Replaced a slow ECC batch-job-to-table MRP run with real-time RFC-enabled parallel processing in S/4HANA.",
+    summary: "Replaced a slow ECC batch-job-to-table MRP run with real-time asynchronous RFC parallel processing in S/4HANA.",
     highlights: [
       "In ECC, a heavy MRP BAPI ran too slowly for large datasets, forcing a background job to pre-populate a staging table.",
-      "Re-engineered the S/4HANA logic using RFC-mode parallel processing to split and execute multiple worker calls concurrently.",
-      "Delivered live, on-demand calculations directly to the Fiori reporting frontend."
+      "Re-engineered in S/4HANA using asynchronous RFC parallel processing (STARTING NEW TASK in parallel_generators, 50 records/task) with callback synchronization and 30s timeout guards.",
+      "Parallelized both multi-level BOM explosions (CS_BOM_EXPL_MAT_V2) and MRP stock/requirements reads (MD_STOCK_REQUIREMENTS_LIST_API), served through a paged RAP Custom Entity and Freestyle SAPUI5 app."
     ],
-    tech: ["RFC Parallel Processing", "OData V2", "SAPUI5", "MRP / BOM", "ABAP 7.5x"]
+    tech: ["RFC Parallel Processing", "CS_BOM_EXPL_MAT_V2", "MD_STOCK_REQUIREMENTS_LIST_API", "RAP Custom Entity", "SAPUI5"]
   },
   {
     title: "Recon Priority Monitor",
     module: "OTC",
     type: "RAP / Fiori",
-    summary: "100% backend-driven Fiori Elements Grid Table app built entirely through OData V4 and CDS UI annotations—zero custom frontend code.",
+    summary: "100% backend-driven Fiori Elements Grid Table app built with Draft-enabled RAP, AMDP, and OData V4/V2 CDS annotations—zero custom frontend code.",
     highlights: [
-      "Chose OData V4 specifically to drive the entire Grid Table UI from backend CDS annotations without writing custom UI5 code.",
-      "Evaluated multi-page UI navigation, found it required heavy standard-like overhead for a custom object, and simplified to a crisp single-page app.",
-      "Used SADL Virtual Elements for non-table calculated fields such as long texts fetched via READ_TEXT."
+      "Managed RAP Business Object (strict 2) with Draft handling, unmanaged save, optimistic locking (etag), and bound actions for bulk priority assignment.",
+      "Chose OData V4 to drive the entire Grid Table UI through CDS Metadata Extensions without custom UI5 code; simplified multi-page navigation down to a fast single-page layout.",
+      "Used AMDP pushdown plus SADL Virtual Elements (IF_SADL_EXIT_CALC_ELEMENT_READ) to compute partner details, equipment counts, status flags, and 6 header long texts via READ_TEXT."
     ],
-    tech: ["OData V4", "CDS Annotations", "Grid Table", "SADL Virtual Elements", "Zero-UI5 Build"]
+    tech: ["OData V4 / V2", "RAP (Draft)", "CDS Annotations", "AMDP", "SADL Virtual Elements"]
   },
   {
     title: "Portal User Maintenance App",
     module: "OTC",
     type: "RAP / Fiori",
-    summary: "Modern S/4HANA maintenance app replacing legacy SM30 / dedicated TCode table maintenance for Portal, Customer, and Vendor users.",
+    summary: "Modern 3-tab Fiori maintenance app replacing legacy SM30 / dedicated TCode table maintenance for Portal, Customer, and Vendor users.",
     highlights: [
-      "Replaced classic SM30 maintenance with a clean, self-service multi-tab Fiori application.",
-      "Equipped with sap.ui.table Grid Table, View Personalization (sap.m.p13n.Engine), and Excel Export.",
-      "Backed by RAP services exposed over OData V2."
+      "Built on sap.f.DynamicPage with FilterBar, SegmentedButton tabs (General, Customer, Vendor Portal Users), and a single schema-mapped controller supporting multi-entity Create/Edit/Delete.",
+      "Integrated sap.ui.table.Table (Grid Table with MultiToggle), sap.m.p13n.Engine View/Column personalization, and client-side Excel export (sap.ui.export.Spreadsheet).",
+      "Bound to OData V2 with $batch and TwoWay binding, maintaining clean dirty/deleted row buffers for mass saves."
     ],
-    tech: ["RAP", "SAPUI5", "p13n Engine", "OData V2", "Grid Table"]
+    tech: ["SAPUI5", "p13n Engine", "Grid Table", "OData V2 ($batch)", "Excel Export"]
   },
   {
     title: "Credit & Debit Memo Flexible Workflows",
     module: "OTC",
     type: "Workflow",
-    summary: "Extended S/4HANA Flexible Workflows for Credit Memo & Debit Memo Request approvals using Custom Logic BAdIs and Responsibility Management.",
+    summary: "Extended S/4HANA Flexible Workflows (WS02000029 & WS01800202) using Custom Logic BAdIs and dynamic Responsibility Management.",
     highlights: [
-      "Implemented custom evaluation metrics inside Custom Logic BAdIs for workflow condition checks.",
-      "Used Manage Responsibility Rules (the modern equivalent of Classical Workflow agents) and linked them to workflows via Manage Responsibility Contexts.",
-      "Avoided manual approver maintenance inside the Responsibility Rules app; learned the hard way that renaming an active rule locks publish/delete lifecycle actions."
+      "Implemented IF_SD_APM_SET_APPROVAL_REASON for approval triggers and SWF_PROCESS_WORKFLOW_CONDITION BAdIs evaluating net-value brackets (<1.5K, 1.5K–3K, 3K–20K, 20K–50K, >50K) and order-reason rules.",
+      "Used RSM_ES_RESPONSIBILITY_RULE (Manage Responsibility Rules & Contexts) to resolve approvers dynamically into My Inbox (F2353) without manual approver table maintenance.",
+      "Lesson learned: renaming an active rule in Manage Responsibility Rules locks its lifecycle actions (publish/delete)—always validate naming before activation."
     ],
-    tech: ["Flexible Workflow", "Custom Logic BAdI", "Responsibility Rules", "Responsibility Contexts", "My Inbox"]
+    tech: ["Flexible Workflow", "Custom Logic BAdI", "Responsibility Rules", "Responsibility Contexts", "My Inbox (F2353)"]
   },
   {
     title: "Order Monitor App",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "End-to-end reconditioning monitor displaying AVC model-level data and merging all related PDFs into one packet for recipients.",
+    summary: "End-to-end reconditioning monitor on a flat RAP Custom Entity with AVC configuration details and merged PDF spooling.",
     highlights: [
-      "Tracks the full reconditioning lifecycle with model-level visibility sourced from Advanced Variant Configuration (AVC).",
-      "Consolidates multiple reconditioning PDFs into a single merged PDF bundle that can be sent directly to a target recipient.",
-      "Redesigned on an Unmanaged RAP Custom Entity with a clean, flat Fiori structure."
+      "Merges 3 Adobe Form PDF streams (Summary, Detail, and Production Order) into a single combined PDF using CL_RSPO_PDF_MERGE and ADS_CREATE_PDF_SPOOLJOB.",
+      "Enriches Advanced Variant Configuration (AVC) characteristics via VC_I_GET_CONFIGURATION (with header-to-child fallback), READ_TEXT, and STATUS_TEXT_EDIT.",
+      "Redesigned from Master-Detail into a flat Unmanaged RAP Custom Entity with on-demand PDF stream preview actions and print-tracking updates."
     ],
-    tech: ["Unmanaged RAP CE", "AVC", "PDF Merge", "SAPUI5", "OData V2"]
+    tech: ["Unmanaged RAP CE", "CL_RSPO_PDF_MERGE", "AVC", "Adobe Forms", "SAPUI5"]
   },
   {
     title: "Pink Sheet App",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "All-in-one shop-floor execution app handling Confirmation, Goods Issue, Goods Receipt, and Delivery—with Sales Order rolling comments.",
+    summary: "All-in-one shop-floor execution app: Confirmation, Goods Issue, Goods Receipt, Delivery, email dispatch, and Sales Order rolling comments.",
     highlights: [
-      "Streamlined end-to-end execution into a single app: Production Order Confirmation, Goods Issue, Goods Receipt, and Delivery.",
-      "Implemented rolling comments stored cleanly as long text at the Sales Order level so context stays with the order.",
-      "Integrated directly with S/4HANA RAP services and BAPIs."
+      "Executes end-to-end production transactions with commit/rollback safety: BAPI_PRODORDCONF_CREATE_TT, BAPI_GOODSMVT_CREATE (Mvt 261/101), BAPI_OUTB_DELIVERY_CREATE_SLS, and EWM PMR staging.",
+      "Implements rolling comments persisted directly as Sales Order long text via READ_TEXT, SAVE_TEXT, and COMMIT_TEXT.",
+      "Generates and dispatches Adobe Form PDFs as email attachments via CL_BCS (Base64 decode + xstring-to-binary conversion)."
     ],
-    tech: ["Unmanaged RAP CE", "BAPI Confirmations", "Long Text", "SAPUI5", "PP / SD"]
+    tech: ["Unmanaged RAP CE", "BAPI_PRODORDCONF", "BAPI_GOODSMVT_CREATE", "SAVE_TEXT / READ_TEXT", "CL_BCS"]
   },
   {
     title: "Planning BOM",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Recalculates and replaces planning BOMs—migrating away from fragile ECC IDoc-based BOM creation to clean S/4HANA BAPIs.",
+    summary: "Deletes and recreates calculated planning BOMs—migrating away from fragile ECC IDoc creation to direct S/4HANA BOM APIs.",
     highlights: [
-      "Process deletes existing planning BOMs and recreates updated versions from fresh calculations.",
-      "Replaced ECC's headache-prone IDoc creation pattern with direct, maintainable S/4HANA BAPIs.",
-      "Gained a memorable testing lesson on verifying functional test-data safety before running delete-and-recreate flows."
+      "Replaced ECC's legacy IDoc-based BOM creation pattern with direct CSAP_MAT_BOM_DELETE and CSAP_MAT_BOM_CREATE calls wrapped with CALO_INIT_API / CALO_LOG_READ_MESSAGES.",
+      "Explodes multi-level BOM hierarchies via CS_BOM_EXPL_MAT_V2_RFC while handling external VALID_FROM formatting and UoM mapping cleanly.",
+      "Memorable testing lesson: double-check functional test-data safety before executing delete-and-recreate BOM flows."
     ],
-    tech: ["RAP", "BAPI", "IDoc → BAPI Migration", "CDS", "OO-ABAP"]
+    tech: ["CSAP_MAT_BOM_CREATE", "CSAP_MAT_BOM_DELETE", "IDoc → API Migration", "RAP", "OO-ABAP"]
   },
   {
     title: "Parts Request & Parts Return",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Shop-floor app supporting bulk part additions and returns—solved a BAPI zero-return error cleanly through configuration.",
+    summary: "Shop-floor app supporting bulk component additions, EWM staging, and returns—resolved a BAPI zero-return block via OPJB config.",
     highlights: [
-      "Enables shop-floor users to request parts (including bulk additions) and return unused components.",
-      "When calling the BAPI to set returned quantities to zero triggered a blocking error, traced it to message control rather than hacking custom code.",
-      "Resolved cleanly by adjusting the message configuration (OPJB) with functional alignment."
+      "Handles bulk component additions with order locking, CO_XT_COMPONENT_ADD / CO_ZV_ORDER_POST, and EWM staging via BAPI_PRODORD_WM_MAT_STAGING.",
+      "Manages component return/reduction flows including warehouse task creation (/SCWM/TO_CREATE) and safe rollback handling.",
+      "Resolved a blocking BAPI error when returning quantities to zero cleanly through message-control configuration (OPJB) instead of hardcoding workarounds."
     ],
-    tech: ["RAP", "BAPI", "OPJB Message Control", "SAPUI5", "Customer Includes"]
+    tech: ["CO_XT_COMPONENT_ADD", "/SCWM/TO_CREATE", "OPJB Message Control", "RAP", "SAPUI5"]
   },
   {
     title: "Helmet Discrepancy Classical Workflow",
     module: "MPP / PP",
     type: "Workflow",
-    summary: "Built a Classical ABAP Workflow for Count & Condition / Sales Order discrepancy handling (built end-to-end, pending rollout).",
+    summary: "Built a Classical ABAP Workflow for Count & Condition / Sales Order discrepancy handling (complete and transport-ready, pending rollout).",
     highlights: [
-      "Designed and implemented the Classical Workflow triggers and handling steps for individual helmet discrepancies.",
-      "Packaged Workbench and Customizing transports cleanly for future activation."
+      "Designed and implemented Classical Workflow triggers and handling steps for individual helmet reconditioning discrepancies.",
+      "Packaged paired Workbench and Customizing transports cleanly for future activation."
     ],
     tech: ["Classical Workflow", "OO-ABAP", "SE09 / SE10", "PP / SD"]
   },
@@ -110,48 +110,49 @@ const SHOWCASE_ITEMS = [
     title: "RFUI Shop-Floor Transactions",
     module: "EWM",
     type: "RFUI",
-    summary: "Two RFUI builds including an iterative standard EWM RF packing screen enhancement evolving week by week.",
+    summary: "Multiple RFUI builds including an iterative standard EWM RF packing enhancement, HU moves, AL11 labeling, and equipment updates.",
     highlights: [
-      "Week 1: Added a custom packing button assigning Handling Units (HUs) and writing AL11 label-print files.",
-      "Week 2: Extended the screen to support bulk carton packing.",
-      "Week 3: Automated serial-number selection inside the packing workflow.",
-      "Week 4: Refactored single-record SELECT logic to properly handle multi-line deliveries and exclude non-target items."
+      "Week 1: Added custom packing action assigning HUs via /SCWM/CL_WM_PACKING and writing BarTender label files directly to AL11 (OPEN DATASET / TRANSFER).",
+      "Week 2: Extended screen for bulk pre-existing empty HU packing keyed via /SCWM/IDENT.",
+      "Week 3: Added automated serial-number capture inside RF loop screens with cursor auto-advance.",
+      "Week 4: Replaced single-record reads with multi-stock FOR ALL ENTRIES lookups across /SCWM/AQUA and /SCWM/QUAN to support multi-line deliveries."
     ],
-    tech: ["RFUI (16×20)", "EWM Enhancement", "HU Packing", "AL11", "Serial Numbers"]
+    tech: ["/SCWM/CL_WM_PACKING", "RFUI (16×20)", "AL11", "HU & Serial Mgmt", "EWM Enhancement"]
   },
   {
     title: "Dunning Notices — SmartForms to Adobe Forms",
     module: "RTR",
     type: "Form",
-    summary: "Reverse-engineered 3 FBMP-configured ECC SmartForms (4 dunning levels) and consolidated them into 2 S/4HANA Adobe Forms.",
+    summary: "Reverse-engineered 3 FBMP-configured ECC SmartForms (4 dunning levels) and consolidated them into 2 OOP-architected S/4HANA Adobe Forms.",
     highlights: [
-      "Extracted business logic buried directly inside SmartForm table/text code blocks, mixing SO10 texts and hardcoded strings.",
-      "Consolidated 3 ECC forms into 2 S/4HANA Adobe Forms by handling A/B sales-org variations in interface code initialization.",
-      "Solved standard dunning form binding by cloning a standard dunning form's interface import signature into the custom forms."
+      "Extracted logic embedded inside legacy SmartForm table/text code blocks (mixing SO10 texts and hardcoded strings).",
+      "Consolidated 3 ECC forms (2 US + 1 bilingual Canada) into 2 S/4HANA Adobe/BRF+ forms using a clean Facade + Data Provider / Item Handler / Text Handler OOP design.",
+      "Built BTE 1040 print/email routing: ADR6/ADRT lookup, clerk sender, 130-char multi-recipient handling, SO10 mail body, dynamic PDF attachment, and physical print fallback."
     ],
-    tech: ["Adobe Forms", "SmartForms (analysis)", "FBMP", "SO10", "FI-AR Dunning"]
+    tech: ["Adobe Forms", "OOP Facade Pattern", "BTE 1040", "FBMP", "SO10"]
   },
   {
     title: "Financial Plan Converter App",
     module: "RTR",
     type: "RAP / Fiori",
-    summary: "First-ever pure-frontend Fiori app (no custom backend) converting column-based templates into row-based data for app F1711.",
+    summary: "First-ever pure-frontend Fiori app (zero custom backend) converting column-based templates into row-based data for standard app F1711.",
     highlights: [
-      "Built purely in SAPUI5 with zero custom backend dependency—fast, lightweight, and easy to maintain.",
-      "Transforms column-oriented finance sheets into row-based upload format accepted by standard SAP app F1711."
+      "Built purely in SAPUI5 with no custom backend dependency—fast, lightweight, and easy to maintain.",
+      "Transforms column-oriented finance planning sheets into the exact row-based upload format accepted by standard SAP app F1711."
     ],
-    tech: ["SAPUI5", "Pure Frontend", "Excel / CSV Transform", "F1711", "BAS"]
+    tech: ["SAPUI5", "Pure Frontend", "Template Transform", "F1711", "BAS"]
   },
   {
     title: "MTO Purchasing Dashboard (TCode-as-a-Tile)",
     module: "PTP",
     type: "Interface",
-    summary: "Central Make-to-Order PR-to-PO cockpit exposed as a Fiori TCode-as-a-Tile supporting both dashboard monitoring and background conversion.",
+    summary: "Central Make-to-Order PR-to-PO cockpit exposed as a Fiori TCode-as-a-Tile supporting both interactive monitoring and unattended batch runs.",
     highlights: [
-      "Single entry point for the full PTP Make-to-Order PR-to-PO process—used interactively as a dashboard and in background mode.",
-      "Maintained BAdI enhancements and coordinated cross-stream transport prerequisites prior to import."
+      "Unified PR-to-PO engine calling BAPI_PO_CREATE1, BAPI_PO_CHANGE, and BAPI_REQUISITION_DELETE across US and Canada modes.",
+      "Detects sy-batch automatically to suppress interactive popups during scheduled background conversions.",
+      "Enhanced goods-receipt pricing via IF_EX_MB_DOCUMENT_BADI (Mvt 101 special-stock E), triggering async background updates without blocking material postings."
     ],
-    tech: ["TCode-as-a-Tile", "BAdI", "Background Jobs", "MM / PTP", "MTO"]
+    tech: ["BAPI_PO_CREATE1", "IF_EX_MB_DOCUMENT_BADI", "TCode-as-a-Tile", "Background Jobs", "MM / PTP"]
   },
   {
     title: "OTC / Hybris Interfaces (Support)",
@@ -167,12 +168,13 @@ const SHOWCASE_ITEMS = [
     title: "Sales Order–to–Decal Order Enhancement",
     module: "OTC",
     type: "Enhancement",
-    summary: "Replaced an ECC batch-job report that cross-updated reference fields between Reconditioning Sales Orders and Decal Sales Orders.",
+    summary: "Resilient S/4HANA background batch report linking Reconditioning and Decal Sales Orders bidirectionally via BAPI_SALESORDER_CHANGE.",
     highlights: [
-      "In ECC, a batch job periodically updated the reference link bidirectionally between Recon SO and Decal SO.",
-      "Moved the linking logic into a clean, maintainable S/4HANA enhancement."
+      "Parses Sales Order header long texts via READ_TEXT with PCRE regex to detect linked 8–10 digit order numbers bidirectionally.",
+      "Updates the collective/reference field via BAPI_SALESORDER_CHANGE with overwrite protection, self-reference guards, and rolling date ranges under sy-batch.",
+      "Includes 3-attempt lock-retry logic (2s backoff for V1 042 / MC 601), rollback safety, simulation mode, and structured SM37 job logs."
     ],
-    tech: ["Enhancements", "SD / OTC", "ABAP 7.5x"]
+    tech: ["BAPI_SALESORDER_CHANGE", "READ_TEXT & Regex", "Lock-Retry Logic", "SM36 / SM37", "SD / OTC"]
   }
 ];
 
@@ -181,6 +183,9 @@ const state = {
   type: "All",
   query: ""
 };
+
+let currentFiltered = [...SHOWCASE_ITEMS];
+let currentModalIndex = -1;
 
 const modules = ["All", "OTC", "MPP / PP", "EWM", "PTP", "RTR"];
 const types = ["All", "RAP / Fiori", "Workflow", "Interface", "Enhancement", "Form", "RFUI"];
@@ -191,6 +196,7 @@ function createFilterPills(containerId, values, stateKey) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "filter-pill" + (state[stateKey] === value ? " active" : "");
+    btn.dataset.value = value;
     btn.textContent = value;
     btn.addEventListener("click", () => {
       state[stateKey] = value;
@@ -202,12 +208,18 @@ function createFilterPills(containerId, values, stateKey) {
   });
 }
 
+function syncClearButton() {
+  const clearBtn = document.getElementById("clearFiltersBtn");
+  const isFiltered = state.module !== "All" || state.type !== "All" || state.query.trim() !== "";
+  clearBtn.hidden = !isFiltered;
+}
+
 function renderShowcase() {
   const grid = document.getElementById("showcaseGrid");
   const count = document.getElementById("showcaseCount");
   const q = state.query.trim().toLowerCase();
 
-  const filtered = SHOWCASE_ITEMS.filter((item) => {
+  currentFiltered = SHOWCASE_ITEMS.filter((item) => {
     const matchModule = state.module === "All" || item.module === state.module;
     const matchType = state.type === "All" || item.type === state.type;
     const haystack = [item.title, item.module, item.type, item.summary, ...item.highlights, ...item.tech]
@@ -217,19 +229,20 @@ function renderShowcase() {
     return matchModule && matchType && matchQuery;
   });
 
-  count.textContent = `${filtered.length} ${filtered.length === 1 ? "story" : "stories"}`;
+  count.textContent = `${currentFiltered.length} ${currentFiltered.length === 1 ? "story" : "stories"}`;
+  syncClearButton();
   grid.innerHTML = "";
 
-  if (!filtered.length) {
+  if (!currentFiltered.length) {
     const empty = document.createElement("div");
     empty.className = "fiori-card";
     empty.style.gridColumn = "1 / -1";
-    empty.innerHTML = `<p class="summary-text">No stories match your current filter. Try clearing the search box or switching to <strong>All</strong>.</p>`;
+    empty.innerHTML = `<p class="summary-text">No stories match your current filter. Click <strong>Clear Filters</strong> or try another keyword.</p>`;
     grid.appendChild(empty);
     return;
   }
 
-  filtered.forEach((item) => {
+  currentFiltered.forEach((item, index) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "showcase-card";
@@ -243,15 +256,42 @@ function renderShowcase() {
       <div class="tag-list">
         ${item.tech.slice(0, 4).map((t) => `<span class="skill-tag">${t}</span>`).join("")}
       </div>
+      <div class="card-cta">
+        <span>Read story</span>
+        <span aria-hidden="true">→</span>
+      </div>
     `;
-    card.addEventListener("click", () => openModal(item));
+    card.addEventListener("click", () => openModal(index));
     grid.appendChild(card);
   });
 }
 
-// Detail Modal
+// Clear Filters
+document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+  state.module = "All";
+  state.type = "All";
+  state.query = "";
+  document.getElementById("searchInput").value = "";
+  document.querySelectorAll("#moduleFilters .filter-pill").forEach((el) => {
+    el.classList.toggle("active", el.dataset.value === "All");
+  });
+  document.querySelectorAll("#typeFilters .filter-pill").forEach((el) => {
+    el.classList.toggle("active", el.dataset.value === "All");
+  });
+  renderShowcase();
+});
+
+// Detail Modal with Prev / Next deck navigation
 const modal = document.getElementById("detailModal");
-function openModal(item) {
+const modalPrev = document.getElementById("modalPrev");
+const modalNext = document.getElementById("modalNext");
+const modalPosition = document.getElementById("modalPosition");
+
+function renderModalContent(index) {
+  const item = currentFiltered[index];
+  if (!item) return;
+  currentModalIndex = index;
+
   document.getElementById("modalModule").textContent = item.module;
   document.getElementById("modalTitle").textContent = item.title;
   document.getElementById("modalType").textContent = item.type;
@@ -263,26 +303,80 @@ function openModal(item) {
   const tech = document.getElementById("modalTech");
   tech.innerHTML = item.tech.map((t) => `<span class="skill-tag">${t}</span>`).join("");
 
+  modalPosition.textContent = `${index + 1} / ${currentFiltered.length}`;
+  modalPrev.disabled = currentFiltered.length <= 1;
+  modalNext.disabled = currentFiltered.length <= 1;
+}
+
+function openModal(index) {
+  renderModalContent(index);
   modal.hidden = false;
 }
 
 function closeModal() {
   modal.hidden = true;
+  currentModalIndex = -1;
 }
 
+function stepModal(delta) {
+  if (modal.hidden || !currentFiltered.length) return;
+  const nextIndex = (currentModalIndex + delta + currentFiltered.length) % currentFiltered.length;
+  renderModalContent(nextIndex);
+}
+
+modalPrev.addEventListener("click", () => stepModal(-1));
+modalNext.addEventListener("click", () => stepModal(1));
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("modalDone").addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
+  if (modal.hidden) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "ArrowLeft") stepModal(-1);
+  if (e.key === "ArrowRight") stepModal(1);
 });
 
 // Search
 document.getElementById("searchInput").addEventListener("input", (e) => {
   state.query = e.target.value;
   renderShowcase();
+});
+
+// Fiori MessageToast helper
+let toastTimer;
+function showToast(message) {
+  const toast = document.getElementById("fioriToast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2400);
+}
+
+async function copyText(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch (_) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    showToast(successMsg);
+  }
+}
+
+document.getElementById("copyEmailBtn").addEventListener("click", () => {
+  copyText("nithishvengatesan41@gmail.com", "Email copied to clipboard");
+});
+
+document.getElementById("copyLinkBtn").addEventListener("click", () => {
+  copyText(window.location.href, "Resume link copied — ready to share");
 });
 
 // Theme Toggle (Morning / Evening Horizon)
@@ -341,6 +435,15 @@ const observer = new IntersectionObserver(
   { rootMargin: "-120px 0px -65% 0px", threshold: 0 }
 );
 sections.forEach((sec) => observer.observe(sec));
+
+// Back to Top button
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+  backToTop.hidden = window.scrollY < 420;
+}, { passive: true });
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 // Initialize
 createFilterPills("moduleFilters", modules, "module");

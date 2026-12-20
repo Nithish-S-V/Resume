@@ -20,6 +20,10 @@
     </div>
 
     <div class="shellbar-right">
+      <button type="button" class="shellbar-btn" id="copyLinkBtn" title="Copy shareable resume link" aria-label="Copy resume link">
+        <span aria-hidden="true">🔗</span>
+        <span class="shellbar-btn-label">Share</span>
+      </button>
       <button type="button" class="shellbar-btn" id="themeToggle" title="Switch Horizon Theme" aria-label="Toggle Light/Dark Horizon Theme">
         <span id="themeIcon" aria-hidden="true">☾</span>
         <span class="shellbar-btn-label" id="themeLabel">Evening Horizon</span>
@@ -57,6 +61,7 @@
 
         <div class="object-actions">
           <a class="fiori-btn fiori-btn-emphasized" href="mailto:nithishvengatesan41@gmail.com">Contact Me</a>
+          <button type="button" class="fiori-btn fiori-btn-standard" id="copyEmailBtn">Copy Email</button>
           <a class="fiori-btn fiori-btn-standard" href="https://github.com/Nithish-S-V" target="_blank" rel="noopener noreferrer">GitHub</a>
           <button type="button" class="fiori-btn fiori-btn-standard" id="headerPrintBtn">Save ATS PDF</button>
         </div>
@@ -171,9 +176,10 @@
         </div>
 
         <div class="fiori-card filter-bar">
-          <div class="filter-row">
+          <div class="filter-row filter-row-flex">
             <label for="searchInput" class="sr-only">Search showcase items</label>
-            <input type="search" id="searchInput" class="fiori-input" placeholder="Search stories, modules, or tech (e.g. parallel processing, Virtual Element, Flexible Workflow, OPJB, RFUI)..." />
+            <input type="search" id="searchInput" class="fiori-input" placeholder="Search stories, modules, or tech (e.g. parallel processing, Virtual Element, BTE 1040, OPJB, RFUI)..." />
+            <button type="button" class="fiori-btn fiori-btn-standard clear-btn" id="clearFiltersBtn" hidden>Clear Filters</button>
           </div>
           <div class="filter-groups">
             <div class="pill-group" id="moduleFilters" aria-label="Filter by functional module">
@@ -422,11 +428,22 @@
         <h4>Technologies Used</h4>
         <div class="tag-list" id="modalTech"></div>
       </div>
-      <div class="dialog-footer">
+      <div class="dialog-footer dialog-footer-nav">
+        <div class="dialog-nav-group">
+          <button type="button" class="fiori-btn fiori-btn-standard" id="modalPrev" aria-label="Previous story">← Prev</button>
+          <span class="dialog-position" id="modalPosition" aria-live="polite"></span>
+          <button type="button" class="fiori-btn fiori-btn-standard" id="modalNext" aria-label="Next story">Next →</button>
+        </div>
         <button type="button" class="fiori-btn fiori-btn-emphasized" id="modalDone">Close</button>
       </div>
     </div>
   </div>
+
+  <!-- Fiori MessageToast -->
+  <div class="fiori-toast" id="fioriToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top" hidden>↑</button>
 
   <!-- Dedicated 1-Page ATS Resume (shown ONLY when printing / saving PDF) -->
   <article class="ats-print-resume" id="printView" aria-hidden="true">
