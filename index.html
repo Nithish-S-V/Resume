@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="morning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithish SV — SAP Technical Consultant (ABAP · S/4HANA · RAP · Fiori)</title>
+  <meta name="description" content="Interactive SAP Fiori Horizon resume of Nithish SV — Analyst & SAP Technical Consultant (ABAP on S/4HANA, RAP, CDS, AMDP, OData, Fiori)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SAP Fiori Shell Bar -->
+  <header class="fiori-shellbar" role="banner">
+    <div class="shellbar-left">
+      <div class="shellbar-brand" aria-label="SAP Fiori Resume Launchpad">
+        <span class="shellbar-logo" aria-hidden="true">SAP</span>
+        <span class="shellbar-divider" aria-hidden="true"></span>
+        <span class="shellbar-title">Nithish SV</span>
+        <span class="shellbar-subtitle">Resume · S/4HANA</span>
+      </div>
+    </div>
+
+    <div class="shellbar-right">
+      <button type="button" class="shellbar-btn" id="themeToggle" title="Switch Horizon Theme" aria-label="Toggle Light/Dark Horizon Theme">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+        <span class="shellbar-btn-label" id="themeLabel">Evening Horizon</span>
+      </button>
+      <button type="button" class="shellbar-btn shellbar-btn-primary" id="printBtn" title="Print or Save 1-Page ATS PDF">
+        <span aria-hidden="true">⎙</span>
+        <span class="shellbar-btn-label">Print / PDF</span>
+      </button>
+      <a class="shellbar-avatar" href="https://www.linkedin.com/in/nithish-sv-a1a257304/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="Open LinkedIn Profile">NS</a>
+    </div>
+  </header>
+
+  <!-- Main Fiori Object Page -->
+  <main class="fiori-page" id="screenView">
+    <!-- Dynamic Object Page Header -->
+    <section class="object-header">
+      <div class="object-header-top">
+        <div class="object-identity">
+          <div class="object-avatar" aria-hidden="true">NS</div>
+          <div>
+            <div class="object-title-row">
+              <h1>Nithish SV</h1>
+              <span class="status-pill status-positive">Open to Opportunities</span>
+            </div>
+            <p class="object-role">Analyst – SAP Technical Consultant (ABAP on S/4HANA · RAP · CDS · Fiori)</p>
+            <div class="object-meta">
+              <span>📍 Chennai, India</span>
+              <a href="tel:+916379404434">☎ +91-6379404434</a>
+              <a href="mailto:nithishvengatesan41@gmail.com">✉ nithishvengatesan41@gmail.com</a>
+              <a href="https://www.linkedin.com/in/nithish-sv-a1a257304/" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+              <a href="https://github.com/Nithish-S-V" target="_blank" rel="noopener noreferrer">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="object-actions">
+          <a class="fiori-btn fiori-btn-emphasized" href="mailto:nithishvengatesan41@gmail.com">Contact Me</a>
+          <a class="fiori-btn fiori-btn-standard" href="https://github.com/Nithish-S-V" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" class="fiori-btn fiori-btn-standard" id="headerPrintBtn">Save ATS PDF</button>
+        </div>
+      </div>
+
+      <!-- Header KPI Strip -->
+      <div class="kpi-strip" aria-label="Key highlights">
+        <div class="kpi-tile">
+          <span class="kpi-label">WRIEF Objects Built</span>
+          <span class="kpi-value">15+</span>
+          <span class="kpi-sub">Reports · Interfaces · Enh. · Forms · WF</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Functional Streams</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-sub">OTC · MPP/PP · EWM · PTP · RTR</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Core S/4HANA Stack</span>
+          <span class="kpi-value">RAP &amp; CDS</span>
+          <span class="kpi-sub">Parallel RFC · OData V2/V4 · Fiori</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Side Lab Experiments</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-sub">Custom Tools &amp; Deep-Dive RCAs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Anchor Bar (Fiori IconTabBar style) -->
+    <nav class="anchor-bar" aria-label="Resume sections">
+      <button type="button" class="anchor-tab active" data-target="overview">Overview</button>
+      <button type="button" class="anchor-tab" data-target="experience">Experience</button>
+      <button type="button" class="anchor-tab" data-target="showcase">WRIEF Stories</button>
+      <button type="button" class="anchor-tab" data-target="sidelab">Side Lab</button>
+      <button type="button" class="anchor-tab" data-target="skills">Skills Matrix</button>
+      <button type="button" class="anchor-tab" data-target="education">Education &amp; Certs</button>
+    </nav>
+
+    <div class="page-content">
+      <!-- Section 1: Overview -->
+      <section id="overview" class="fiori-section">
+        <div class="section-header">
+          <h2>Professional Summary</h2>
+        </div>
+        <div class="fiori-card">
+          <p class="summary-text">
+            SAP Technical ABAP Developer with hands-on experience in a full-cycle <strong>ECC to S/4HANA implementation</strong>
+            across <strong>WRIEF</strong> objects (Reports, Interfaces, Enhancements, Adobe Forms, Workflows) and modern
+            <strong>ABAP on HANA</strong> technologies (<strong>RAP, CDS View Entities, AMDP, OData V2/V4, SAPUI5/Fiori</strong>).
+            Focused on turning complex legacy processes into clean, maintainable S/4HANA applications—from RFC parallel processing
+            and annotation-driven Fiori apps to Flexible Workflows, RFUI enhancements, and Adobe Forms consolidation.
+          </p>
+          <div class="lifecycle-flow" aria-label="End-to-end SAP delivery focus">
+            <span class="flow-step">Legacy ECC Analysis</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-step">S/4HANA Redesign</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-step">RAP / ABAP / Forms</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-step">Testing &amp; ATC</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-step">TR &amp; Cloud ALM</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-step">SIT Support</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Experience -->
+      <section id="experience" class="fiori-section">
+        <div class="section-header">
+          <h2>Work Experience</h2>
+        </div>
+
+        <article class="fiori-card experience-card">
+          <div class="exp-header">
+            <div>
+              <h3>Analyst – SAP Technical Consultant (ABAP)</h3>
+              <p class="exp-company">Kaar Tech · Chennai, India</p>
+            </div>
+            <div class="exp-dates">
+              <span class="date-badge">Oct 2025 – Present</span>
+              <span class="date-sub">Full-Time: Jun 2026 – Present · Intern: Oct 2025 – Jun 2026</span>
+            </div>
+          </div>
+
+          <div class="client-banner">
+            <span class="status-pill status-info">Client: Riddell</span>
+            <span>ECC to S/4HANA Implementation · <strong>Jan 2026 – Present</strong></span>
+          </div>
+
+          <ul class="exp-bullets">
+            <li><strong>Full-Stack S/4HANA Apps &amp; Parallel Processing:</strong> Delivered modern <strong>RAP / CDS / OData V2 &amp; V4</strong> apps across OTC, MPP/PP, and RTR—including an <strong>annotation-driven OData V4 Grid Table</strong> monitor with zero custom frontend code (using Virtual Elements for <code>READ_TEXT</code> fields), a <strong>Fiori maintenance app</strong> replacing <code>SM30</code>, and a <strong>Demand Planning report</strong> replacing a slow ECC batch job with <strong>RFC-enabled parallel processing</strong>.</li>
+            <li><strong>Shop-Floor &amp; End-to-End Operational Apps:</strong> Built an <strong>Order Monitor</strong> displaying AVC model-level data with merged PDF packet delivery, a unified <strong>Pink Sheet</strong> app executing Confirmation, Goods Issue, Goods Receipt, and Delivery with Sales Order rolling comments, a <strong>Planning BOM</strong> solution migrating legacy IDoc creation to S/4HANA BAPIs, and a <strong>Parts Request/Return</strong> app handling bulk additions and <code>OPJB</code> message control.</li>
+            <li><strong>Workflows &amp; Adobe Forms Consolidation:</strong> Extended <strong>SAP S/4HANA Flexible Workflows</strong> for <strong>Credit Memo Request</strong> and <strong>Debit Memo Request</strong> approvals using Custom Logic BAdIs, Manage Responsibility Rules, and Contexts; built a <strong>Classical Workflow</strong> for helmet discrepancy handling; analysed 3 <code>FBMP</code>-configured ECC SmartForms (4 dunning levels) and consolidated them into <strong>2 S/4HANA Adobe Forms</strong>.</li>
+            <li><strong>EWM RFUI, Enhancements &amp; TCode-as-a-Tile:</strong> Enhanced a <strong>standard EWM RFUI packing screen</strong> across iterative releases (HU packing, AL11 label export, bulk packing, automated serial-number selection, and multi-line delivery logic); built a <strong>Make-to-Order PR-to-PO cockpit</strong> exposed as a Fiori <strong>TCode-as-a-Tile</strong>; replaced a legacy batch job with a <strong>Sales Order–to–Decal Order</strong> linking enhancement.</li>
+            <li><strong>Frontend Utilities &amp; Transport Delivery:</strong> Built a <strong>pure-frontend SAPUI5 Financial Plan Converter</strong> (column-to-row transform feeding standard app <code>F1711</code>), supported minor bug fixes across OTC/Hybris interfaces, and managed Workbench/Customizing <strong>Transport Requests (<code>SE09</code>/<code>SE10</code>)</strong> linked in <strong>Cloud ALM</strong>.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Section 3: Interactive WRIEF Showcase -->
+      <section id="showcase" class="fiori-section">
+        <div class="section-header section-header-wrap">
+          <div>
+            <h2>WRIEF Stories &amp; Engineering Highlights</h2>
+            <p class="section-subtitle">Click any card to read the real engineering story, challenge, and approach behind it.</p>
+          </div>
+          <span class="count-pill" id="showcaseCount">0 items</span>
+        </div>
+
+        <div class="fiori-card filter-bar">
+          <div class="filter-row">
+            <label for="searchInput" class="sr-only">Search showcase items</label>
+            <input type="search" id="searchInput" class="fiori-input" placeholder="Search stories, modules, or tech (e.g. parallel processing, Virtual Element, Flexible Workflow, OPJB, RFUI)..." />
+          </div>
+          <div class="filter-groups">
+            <div class="pill-group" id="moduleFilters" aria-label="Filter by functional module">
+              <span class="filter-label">Module:</span>
+            </div>
+            <div class="pill-group" id="typeFilters" aria-label="Filter by deliverable type">
+              <span class="filter-label">Type:</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-grid" id="showcaseGrid" aria-live="polite"></div>
+      </section>
+
+      <!-- Section 4: Side Lab / Built When Bored -->
+      <section id="sidelab" class="fiori-section">
+        <div class="section-header section-header-wrap">
+          <div>
+            <h2>Side Lab — Built When Bored</h2>
+            <p class="section-subtitle">Extra tooling, automation scripts, and deep-dive debugging rabbit holes built out of curiosity outside core WRIEF tickets.</p>
+          </div>
+          <span class="count-pill">5 experiments</span>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="fiori-card sidelab-card">
+            <div class="card-top-row">
+              <span class="status-pill status-positive">Custom Tooling</span>
+              <span class="card-type-label">ABAP</span>
+            </div>
+            <h3>Hierarchical TR Dependency Scanner</h3>
+            <p>Built a custom ABAP tool scanning <strong>190+ Transport Requests</strong> to detect cross-stream caller-to-callee prerequisites before QA import.</p>
+            <div class="tag-list">
+              <span class="skill-tag">ABAP</span>
+              <span class="skill-tag">E070 / E071</span>
+              <span class="skill-tag">Release Mgmt</span>
+            </div>
+          </article>
+
+          <article class="fiori-card sidelab-card">
+            <div class="card-top-row">
+              <span class="status-pill status-positive">Automation</span>
+              <span class="card-type-label">Python</span>
+            </div>
+            <h3>WRICEF Status &amp; SIT Dashboards</h3>
+            <p>Automated HTML CFO build-status dashboards and SIT-readiness PPTX summaries directly from tracker spreadsheets (<strong>266 WRICEFs</strong>).</p>
+            <div class="tag-list">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">HTML / CSS</span>
+              <span class="skill-tag">openpyxl</span>
+            </div>
+          </article>
+
+          <article class="fiori-card sidelab-card">
+            <div class="card-top-row">
+              <span class="status-pill status-info">Debug RCA</span>
+              <span class="card-type-label">RAP / ST22</span>
+            </div>
+            <h3>RAP Illegal-Statement Dump</h3>
+            <p>Traced an <code>ST22</code> runtime dump in Planning BOM caused by invoking a background RFC outside the RAP Save phase.</p>
+            <div class="tag-list">
+              <span class="skill-tag">ST22</span>
+              <span class="skill-tag">RAP Lifecycle</span>
+              <span class="skill-tag">Debugger</span>
+            </div>
+          </article>
+
+          <article class="fiori-card sidelab-card">
+            <div class="card-top-row">
+              <span class="status-pill status-info">Debug RCA</span>
+              <span class="card-type-label">AMDP / SQL</span>
+            </div>
+            <h3>Confirmation Qty-Doubling Bug</h3>
+            <p>Verified live production confirmation records against AMDP SQLScript logic and proposed a safe cap-at-order-quantity fix.</p>
+            <div class="tag-list">
+              <span class="skill-tag">AMDP</span>
+              <span class="skill-tag">SQLScript</span>
+              <span class="skill-tag">PP Confirmations</span>
+            </div>
+          </article>
+
+          <article class="fiori-card sidelab-card">
+            <div class="card-top-row">
+              <span class="status-pill status-info">Debug RCA</span>
+              <span class="card-type-label">OData / CPI</span>
+            </div>
+            <h3>Olingo V2 Deep-Insert NPE</h3>
+            <p>Diagnosed an Apache Olingo V2 <code>NullPointerException</code> on a B2C Sales Order OData deep-insert payload spanning <strong>38 navigation properties</strong>.</p>
+            <div class="tag-list">
+              <span class="skill-tag">OData V2</span>
+              <span class="skill-tag">SEGW</span>
+              <span class="skill-tag">SAP CPI</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Skills Matrix -->
+      <section id="skills" class="fiori-section">
+        <div class="section-header">
+          <h2>Technical Skills Matrix</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="fiori-card skill-card">
+            <h3>S/4HANA &amp; Modern ABAP</h3>
+            <div class="tag-list">
+              <span class="skill-tag">ABAP 7.5x</span>
+              <span class="skill-tag">OO-ABAP</span>
+              <span class="skill-tag">RAP (Managed / Draft)</span>
+              <span class="skill-tag">Unmanaged Custom Entities</span>
+              <span class="skill-tag">Behavior Definitions &amp; Pools</span>
+              <span class="skill-tag">CDS View Entities</span>
+              <span class="skill-tag">Metadata Extensions</span>
+              <span class="skill-tag">SADL Virtual Elements</span>
+              <span class="skill-tag">AMDP / SQLScript</span>
+              <span class="skill-tag">OData V2 &amp; V4</span>
+              <span class="skill-tag">DCL Access Controls</span>
+            </div>
+          </div>
+
+          <div class="fiori-card skill-card">
+            <h3>Classic ABAP &amp; WRIEF</h3>
+            <div class="tag-list">
+              <span class="skill-tag">DDIC</span>
+              <span class="skill-tag">Open SQL</span>
+              <span class="skill-tag">ALV</span>
+              <span class="skill-tag">Module Pool (Dynpro)</span>
+              <span class="skill-tag">BAPIs &amp; RFCs</span>
+              <span class="skill-tag">ABAP Proxies</span>
+              <span class="skill-tag">BAdIs</span>
+              <span class="skill-tag">Enhancement Framework</span>
+              <span class="skill-tag">Customer Includes</span>
+              <span class="skill-tag skill-tag-muted">User Exits (learning)</span>
+              <span class="skill-tag">Adobe Forms</span>
+              <span class="skill-tag skill-tag-muted">SmartForms (analysis)</span>
+              <span class="skill-tag">RFUI (16×20)</span>
+            </div>
+          </div>
+
+          <div class="fiori-card skill-card">
+            <h3>Workflow</h3>
+            <div class="tag-list">
+              <span class="skill-tag">SAP S/4HANA Flexible Workflow</span>
+              <span class="skill-tag">Credit Memo Request Approval</span>
+              <span class="skill-tag">Debit Memo Request Approval</span>
+              <span class="skill-tag">Responsibility Management</span>
+              <span class="skill-tag">My Inbox</span>
+              <span class="skill-tag">Classical Workflow</span>
+            </div>
+          </div>
+
+          <div class="fiori-card skill-card">
+            <h3>Frontend &amp; BTP</h3>
+            <div class="tag-list">
+              <span class="skill-tag">SAP Business Application Studio</span>
+              <span class="skill-tag">SAPUI5</span>
+              <span class="skill-tag">Fiori Elements (LROP V4)</span>
+              <span class="skill-tag">Grid Table (sap.ui.table)</span>
+              <span class="skill-tag">Personalization Engine (p13n)</span>
+              <span class="skill-tag">Excel Export</span>
+              <span class="skill-tag">MTA / XSUAA</span>
+            </div>
+          </div>
+
+          <div class="fiori-card skill-card">
+            <h3>Tools, Quality &amp; Lifecycle</h3>
+            <div class="tag-list">
+              <span class="skill-tag">Eclipse ADT</span>
+              <span class="skill-tag">SAP GUI</span>
+              <span class="skill-tag">ABAP Debugger</span>
+              <span class="skill-tag">ST22 Dump Analysis</span>
+              <span class="skill-tag">ATC Checks</span>
+              <span class="skill-tag">SE09 / SE10 TRs</span>
+              <span class="skill-tag">Cloud ALM</span>
+              <span class="skill-tag">S/4HANA Simplification</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+
+          <div class="fiori-card skill-card">
+            <h3>Functional Exposure</h3>
+            <div class="tag-list">
+              <span class="skill-tag">OTC (SD)</span>
+              <span class="skill-tag">MPP / PP</span>
+              <span class="skill-tag">Demand Planning</span>
+              <span class="skill-tag">EWM / WM</span>
+              <span class="skill-tag">PTP (MM)</span>
+              <span class="skill-tag">RTR (FI — Dunning, Credit Mgmt)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Education, Academic Project & Certs -->
+      <section id="education" class="fiori-section">
+        <div class="section-header">
+          <h2>Education, Certifications &amp; Selected Project</h2>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="fiori-card">
+            <h3>Education</h3>
+            <p class="card-title">B.Tech, Information Technology</p>
+            <p class="card-meta">SASTRA University · Mar 2021 – Jul 2025</p>
+            <p class="card-highlight">CGPA: <strong>7.88 / 10</strong></p>
+          </div>
+
+          <div class="fiori-card">
+            <h3>Certifications</h3>
+            <p class="card-title">Microsoft Azure AI Fundamentals (AI-900)</p>
+            <p class="card-meta">Coursera · 2025</p>
+          </div>
+
+          <div class="fiori-card">
+            <h3>Selected Academic Project</h3>
+            <p class="card-title">Lightweight Federated Learning for Drowsiness Detection</p>
+            <p class="card-meta">Jan 2025 – Apr 2025</p>
+            <p class="card-body">Privacy-preserving edge ML system (MobileNet + CapsuleNet) using Federated Learning &amp; Knowledge Distillation: <strong>89.67% accuracy</strong>, <strong>72× smaller model</strong>, <strong>50%+ lower latency</strong> on Raspberry Pi.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="fiori-footer">
+      <span>Styled with SAP Fiori Horizon design principles · Built with zero external dependencies</span>
+      <button type="button" class="link-btn" id="footerPrintBtn">Print / Save 1-Page ATS Resume PDF</button>
+    </footer>
+  </main>
+
+  <!-- Detail Dialog (Fiori Popover/Dialog style) -->
+  <div class="dialog-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="fiori-dialog">
+      <div class="dialog-header">
+        <div>
+          <span class="status-pill status-info" id="modalModule"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button type="button" class="dialog-close" id="modalClose" aria-label="Close detail view">×</button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-type" id="modalType"></p>
+        <p id="modalSummary"></p>
+        <h4>Key Highlights</h4>
+        <ul id="modalHighlights"></ul>
+        <h4>Technologies Used</h4>
+        <div class="tag-list" id="modalTech"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="fiori-btn fiori-btn-emphasized" id="modalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated 1-Page ATS Resume (shown ONLY when printing / saving PDF) -->
+  <article class="ats-print-resume" id="printView" aria-hidden="true">
+    <header class="ats-header">
+      <h1>Nithish SV</h1>
+      <p class="ats-tagline">SAP Technical Consultant | ABAP on S/4HANA · RAP · CDS · Fiori</p>
+      <p class="ats-contact">
+        +91-6379404434 &nbsp;|&nbsp; nithishvengatesan41@gmail.com &nbsp;|&nbsp; Chennai, India &nbsp;|&nbsp;
+        linkedin.com/in/nithish-sv-a1a257304 &nbsp;|&nbsp; github.com/Nithish-S-V
+      </p>
+    </header>
+
+    <section class="ats-section">
+      <h2>Professional Summary</h2>
+      <p>SAP Technical ABAP Developer with hands-on experience in a full-cycle <strong>ECC to S/4HANA implementation</strong> across <strong>WRIEF</strong> objects (Reports, Interfaces, Enhancements, Adobe Forms, Workflows) and modern <strong>ABAP on HANA</strong> technologies (<strong>RAP, CDS View Entities, AMDP, OData V2/V4, SAPUI5/Fiori</strong>). Focused on turning complex legacy processes into clean, maintainable S/4HANA applications—from RFC parallel processing and annotation-driven Fiori apps to Flexible Workflows, RFUI enhancements, and Adobe Forms consolidation.</p>
+    </section>
+
+    <section class="ats-section">
+      <h2>Technical Skills</h2>
+      <p><strong>S/4HANA &amp; Modern ABAP:</strong> ABAP 7.5x, OO-ABAP, RFC Parallel Processing, RAP (Managed/Draft &amp; Unmanaged Custom Entities), CDS View Entities, UI Annotations, SADL Virtual Elements, AMDP / HANA SQLScript, OData V2 &amp; V4</p>
+      <p><strong>Classic ABAP &amp; WRIEF:</strong> DDIC, Open SQL, ALV, Module Pool (Dynpro), BAPIs, RFCs, BAdIs, Enhancement Framework, Customer Includes, User Exits (learning/analysis), Adobe Forms, SmartForms (analysis &amp; migration), RFUI (16×20)</p>
+      <p><strong>Workflow:</strong> SAP S/4HANA Flexible Workflow (Credit Memo &amp; Debit Memo Request Approval, Custom Logic BAdIs, Manage Responsibility Rules &amp; Contexts, My Inbox), Classical Workflow</p>
+      <p><strong>Frontend &amp; Tools:</strong> SAP BAS, SAPUI5, Fiori Elements (LROP V4, Grid Table), p13n Engine, TCode-as-a-Tile, Eclipse ADT, SAP GUI, Debugger, ATC, SE09/SE10, Cloud ALM, OPJB/FBMP awareness, Git, Python</p>
+      <p><strong>Functional Exposure:</strong> OTC (SD), MPP/PP (incl. Demand Planning), EWM, PTP (MM), RTR (FI — Dunning, Financial Plan Upload F1711)</p>
+    </section>
+
+    <section class="ats-section">
+      <h2>Work Experience</h2>
+      <div class="ats-role-row">
+        <strong>Analyst – SAP Technical Consultant (ABAP)</strong>
+        <span><strong>Oct 2025 – Present</strong></span>
+      </div>
+      <div class="ats-role-sub">
+        <span>Kaar Tech — Chennai, India &nbsp;|&nbsp; Client: <strong>Riddell</strong> (ECC to S/4HANA, Jan 2026 – Present)</span>
+        <span>Full-Time: Jun 2026 – Present · Intern: Oct 2025 – Jun 2026</span>
+      </div>
+      <ul>
+        <li><strong>Full-Stack S/4HANA Apps &amp; Parallel Processing:</strong> Delivered modern RAP / CDS / OData V2 &amp; V4 apps across OTC, MPP/PP, and RTR—including an annotation-driven OData V4 Grid Table monitor with zero custom frontend code (using Virtual Elements for READ_TEXT fields), a Fiori maintenance app replacing SM30, and a Demand Planning report replacing a slow ECC batch job with RFC-enabled parallel processing.</li>
+        <li><strong>Shop-Floor &amp; End-to-End Operational Apps:</strong> Built an Order Monitor displaying AVC model-level data with merged PDF packet delivery, a unified Pink Sheet app executing Confirmation, Goods Issue, Goods Receipt, and Delivery with Sales Order rolling comments, a Planning BOM solution migrating legacy IDoc creation to S/4HANA BAPIs, and a Parts Request/Return app handling bulk additions and OPJB message control.</li>
+        <li><strong>Workflows &amp; Adobe Forms Consolidation:</strong> Extended SAP S/4HANA Flexible Workflows for Credit Memo Request and Debit Memo Request approvals using Custom Logic BAdIs, Manage Responsibility Rules, and Contexts; built a Classical Workflow for helmet discrepancy handling; analysed 3 FBMP-configured ECC SmartForms (4 dunning levels) and consolidated them into 2 S/4HANA Adobe Forms.</li>
+        <li><strong>EWM RFUI, Enhancements &amp; TCode-as-a-Tile:</strong> Enhanced a standard EWM RFUI packing screen across iterative releases (HU packing, AL11 label export, bulk packing, automated serial-number selection, and multi-line delivery logic); built a Make-to-Order PR-to-PO cockpit exposed as a Fiori TCode-as-a-Tile; replaced a legacy batch job with a Sales Order–to–Decal Order linking enhancement.</li>
+        <li><strong>Frontend Utilities &amp; Transport Delivery:</strong> Built a pure-frontend SAPUI5 Financial Plan Converter (column-to-row transform feeding standard app F1711), supported minor bug fixes across OTC/Hybris interfaces, and managed Workbench/Customizing Transport Requests (SE09/SE10) linked in Cloud ALM.</li>
+      </ul>
+    </section>
+
+    <section class="ats-section">
+      <h2>Selected Academic Project</h2>
+      <div class="ats-role-row">
+        <strong>Lightweight Federated Learning Framework for Drowsiness Detection</strong>
+        <span>Jan 2025 – Apr 2025</span>
+      </div>
+      <ul>
+        <li>Built a privacy-preserving edge ML system (MobileNet + CapsuleNet) using Federated Learning and Knowledge Distillation (89.67% accuracy, 72× smaller model), deployed on Raspberry Pi with 50%+ lower inference latency.</li>
+      </ul>
+    </section>
+
+    <section class="ats-section">
+      <h2>Education &amp; Certifications</h2>
+      <div class="ats-role-row">
+        <span><strong>B.Tech, Information Technology</strong> — SASTRA University &nbsp;|&nbsp; CGPA: 7.88 / 10</span>
+        <span>Mar 2021 – Jul 2025</span>
+      </div>
+      <p><strong>Microsoft Azure AI Fundamentals (AI-900)</strong> — Coursera, 2025</p>
+    </section>
+  </article>
+
+  <script src="app.js"></script>
+</body>
+</html>

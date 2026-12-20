@@ -1,0 +1,994 @@
+/* ==========================================================
+   SAP Fiori Horizon Design Tokens (Morning & Evening)
+   ========================================================== */
+:root,
+[data-theme="morning"] {
+  --sapShellBg: #ffffff;
+  --sapShellBorder: #d9d9d9;
+  --sapBackground: #f5f6f7;
+  --sapSurface: #ffffff;
+  --sapSurfaceAlt: #f7f9fb;
+  --sapBorder: #dfe4ea;
+  --sapText: #1d2d3e;
+  --sapTextMuted: #556b82;
+  --sapBrand: #0070f2;
+  --sapBrandHover: #0064d9;
+  --sapBrandSoft: #ebf3ff;
+  --sapPositiveBg: #e7f6ea;
+  --sapPositiveText: #107e3e;
+  --sapInfoBg: #eaf2ff;
+  --sapInfoText: #0057d2;
+  --sapTagBg: #eff1f4;
+  --sapTagText: #1d2d3e;
+  --sapShadow: 0 2px 8px rgba(29, 45, 62, 0.06);
+  --sapShadowHover: 0 6px 18px rgba(29, 45, 62, 0.11);
+}
+
+[data-theme="evening"] {
+  --sapShellBg: #1d232a;
+  --sapShellBorder: #343d48;
+  --sapBackground: #12171c;
+  --sapSurface: #1d232a;
+  --sapSurfaceAlt: #242c35;
+  --sapBorder: #343d48;
+  --sapText: #eaecee;
+  --sapTextMuted: #a9b4be;
+  --sapBrand: #4db1ff;
+  --sapBrandHover: #7ac4ff;
+  --sapBrandSoft: rgba(77, 177, 255, 0.14);
+  --sapPositiveBg: rgba(46, 184, 92, 0.18);
+  --sapPositiveText: #7ee787;
+  --sapInfoBg: rgba(77, 177, 255, 0.16);
+  --sapInfoText: #80c8ff;
+  --sapTagBg: #2b343e;
+  --sapTagText: #eaecee;
+  --sapShadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sapShadowHover: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "72", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background: var(--sapBackground);
+  color: var(--sapText);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Shell Bar */
+.fiori-shellbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 52px;
+  padding: 0 1.25rem;
+  background: var(--sapShellBg);
+  border-bottom: 1px solid var(--sapShellBorder);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.shellbar-left,
+.shellbar-right,
+.shellbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.shellbar-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #0070f2, #0040b0);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.shellbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--sapBorder);
+}
+
+.shellbar-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.shellbar-subtitle {
+  color: var(--sapTextMuted);
+  font-size: 0.82rem;
+}
+
+.shellbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 34px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--sapBorder);
+  background: var(--sapSurface);
+  color: var(--sapText);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.shellbar-btn:hover {
+  background: var(--sapSurfaceAlt);
+  border-color: var(--sapBrand);
+}
+
+.shellbar-btn-primary {
+  background: var(--sapBrand);
+  border-color: var(--sapBrand);
+  color: #fff;
+}
+
+[data-theme="evening"] .shellbar-btn-primary {
+  color: #0b1622;
+}
+
+.shellbar-btn-primary:hover {
+  background: var(--sapBrandHover);
+  border-color: var(--sapBrandHover);
+}
+
+.shellbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sapBrandSoft);
+  color: var(--sapBrand);
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid var(--sapBrand);
+}
+
+/* Object Page Header */
+.object-header {
+  background: var(--sapSurface);
+  padding: 1.5rem 2rem 1.25rem;
+  border-bottom: 1px solid var(--sapBorder);
+}
+
+.object-header-top {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.object-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.object-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0070f2 0%, #00a1e0 100%);
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 112, 242, 0.28);
+}
+
+.object-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.object-title-row h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.object-role {
+  margin: 0.2rem 0 0.55rem;
+  color: var(--sapTextMuted);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.object-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  font-size: 0.84rem;
+  color: var(--sapTextMuted);
+}
+
+.object-meta a {
+  color: var(--sapBrand);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.object-meta a:hover {
+  text-decoration: underline;
+}
+
+.object-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fiori-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.fiori-btn-emphasized {
+  background: var(--sapBrand);
+  color: #fff;
+}
+
+[data-theme="evening"] .fiori-btn-emphasized {
+  color: #0b1622;
+}
+
+.fiori-btn-emphasized:hover {
+  background: var(--sapBrandHover);
+}
+
+.fiori-btn-standard {
+  background: var(--sapSurfaceAlt);
+  border-color: var(--sapBorder);
+  color: var(--sapText);
+}
+
+.fiori-btn-standard:hover {
+  border-color: var(--sapBrand);
+  color: var(--sapBrand);
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.status-positive {
+  background: var(--sapPositiveBg);
+  color: var(--sapPositiveText);
+}
+
+.status-info {
+  background: var(--sapInfoBg);
+  color: var(--sapInfoText);
+}
+
+/* KPI Strip */
+.kpi-strip {
+  max-width: 1180px;
+  margin: 1.25rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.kpi-tile {
+  background: var(--sapSurfaceAlt);
+  border: 1px solid var(--sapBorder);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  color: var(--sapTextMuted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--sapBrand);
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--sapTextMuted);
+}
+
+/* Anchor Bar */
+.anchor-bar {
+  position: sticky;
+  top: 52px;
+  z-index: 90;
+  background: var(--sapSurface);
+  border-bottom: 1px solid var(--sapBorder);
+  padding: 0 2rem;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.anchor-bar::before {
+  content: "";
+  flex: 0 0 max(0px, calc((100% - 1180px) / 2 - 2rem));
+}
+
+.anchor-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--sapTextMuted);
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.anchor-tab:hover {
+  color: var(--sapText);
+}
+
+.anchor-tab.active {
+  color: var(--sapBrand);
+}
+
+.anchor-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--sapBrand);
+}
+
+/* Main Content */
+.page-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.fiori-section {
+  scroll-margin-top: 112px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-header-wrap {
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: var(--sapTextMuted);
+}
+
+.count-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--sapBrandSoft);
+  color: var(--sapBrand);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.fiori-card {
+  background: var(--sapSurface);
+  border: 1px solid var(--sapBorder);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--sapShadow);
+}
+
+.summary-text {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.lifecycle-flow {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sapBorder);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.flow-step {
+  background: var(--sapBrandSoft);
+  color: var(--sapBrand);
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.flow-arrow {
+  color: var(--sapTextMuted);
+  font-weight: 700;
+}
+
+/* Experience Card */
+.exp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.exp-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.exp-company {
+  margin: 0.15rem 0 0;
+  color: var(--sapTextMuted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.exp-dates {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.date-badge {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--sapBrand);
+}
+
+.date-sub {
+  font-size: 0.78rem;
+  color: var(--sapTextMuted);
+}
+
+.client-banner {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: var(--sapSurfaceAlt);
+  border: 1px solid var(--sapBorder);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+}
+
+.exp-bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+}
+
+/* Filter Bar & Showcase Grid */
+.filter-bar {
+  margin-bottom: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fiori-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--sapBorder);
+  background: var(--sapSurfaceAlt);
+  color: var(--sapText);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.fiori-input:focus {
+  border-color: var(--sapBrand);
+  box-shadow: 0 0 0 2px var(--sapBrandSoft);
+}
+
+.filter-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sapTextMuted);
+  min-width: 56px;
+}
+
+.filter-pill {
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--sapBorder);
+  background: var(--sapSurface);
+  color: var(--sapText);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--sapBrand);
+  color: var(--sapBrand);
+}
+
+.filter-pill.active {
+  background: var(--sapBrand);
+  border-color: var(--sapBrand);
+  color: #fff;
+}
+
+[data-theme="evening"] .filter-pill.active {
+  color: #0b1622;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.showcase-card {
+  background: var(--sapSurface);
+  border: 1px solid var(--sapBorder);
+  border-radius: 14px;
+  padding: 1.05rem 1.1rem;
+  box-shadow: var(--sapShadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.showcase-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sapShadowHover);
+  border-color: var(--sapBrand);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-type-label {
+  font-size: 0.73rem;
+  color: var(--sapTextMuted);
+  font-weight: 600;
+}
+
+.showcase-card h3,
+.sidelab-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.showcase-card p,
+.sidelab-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--sapTextMuted);
+  flex: 1;
+}
+
+.sidelab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skill-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: var(--sapTagBg);
+  color: var(--sapTagText);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.skill-tag-muted {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+/* Skills & Bottom Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.skill-card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.three-col-grid h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  color: var(--sapBrand);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.card-meta {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.82rem;
+  color: var(--sapTextMuted);
+}
+
+.card-highlight,
+.card-body {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Footer */
+.fiori-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 2rem 2rem;
+  border-top: 1px solid var(--sapBorder);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--sapTextMuted);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--sapBrand);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Detail Dialog */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.dialog-backdrop[hidden] {
+  display: none;
+}
+
+.fiori-dialog {
+  width: 100%;
+  max-width: 560px;
+  background: var(--sapSurface);
+  border: 1px solid var(--sapBorder);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.dialog-header {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--sapBorder);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialog-header h3 {
+  margin: 0.45rem 0 0;
+  font-size: 1.12rem;
+}
+
+.dialog-close {
+  border: none;
+  background: transparent;
+  color: var(--sapTextMuted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-body {
+  padding: 1.1rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.dialog-type {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sapBrand);
+}
+
+.dialog-body h4 {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--sapTextMuted);
+}
+
+.dialog-body ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dialog-footer {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--sapBorder);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .showcase-grid,
+  .skills-grid,
+  .three-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .object-header,
+  .page-content,
+  .anchor-bar,
+  .fiori-footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .shellbar-btn-label,
+  .shellbar-subtitle {
+    display: none;
+  }
+  .kpi-strip,
+  .showcase-grid,
+  .skills-grid,
+  .three-col-grid {
+    grid-template-columns: 1fr;
+  }
+  .exp-dates {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ==========================================================
+   Dedicated 1-Page ATS Resume (Print / Save PDF Only)
+   ========================================================== */
+.ats-print-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0.42in 0.5in;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.32;
+  }
+
+  .fiori-shellbar,
+  #screenView,
+  .dialog-backdrop {
+    display: none !important;
+  }
+
+  .ats-print-resume {
+    display: block !important;
+  }
+
+  .ats-header {
+    text-align: center;
+    border-bottom: 1.5px solid #111;
+    padding-bottom: 6pt;
+    margin-bottom: 8pt;
+  }
+
+  .ats-header h1 {
+    margin: 0;
+    font-size: 18pt;
+    letter-spacing: 0.01em;
+  }
+
+  .ats-tagline {
+    margin: 2pt 0;
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: #1f3a5f;
+  }
+
+  .ats-contact {
+    margin: 2pt 0 0;
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  .ats-section {
+    margin-bottom: 8pt;
+  }
+
+  .ats-section h2 {
+    margin: 0 0 3.5pt;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #111;
+    border-bottom: 0.8pt solid #999;
+    padding-bottom: 1.5pt;
+  }
+
+  .ats-section p {
+    margin: 2pt 0;
+  }
+
+  .ats-role-row,
+  .ats-role-sub {
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+  }
+
+  .ats-role-sub {
+    font-size: 8.4pt;
+    color: #444;
+    margin-bottom: 3pt;
+  }
+
+  .ats-section ul {
+    margin: 2pt 0 0;
+    padding-left: 14pt;
+  }
+
+  .ats-section li {
+    margin-bottom: 2.8pt;
+  }
+}
