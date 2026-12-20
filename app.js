@@ -3,277 +3,269 @@ const SHOWCASE_ITEMS = [
     title: "Demand Planning Consolidated Report",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Replaced a slow ECC batch-job-to-table MRP run with real-time asynchronous RFC parallel processing in S/4HANA.",
+    summary: "Replaced a slow ECC batch job with RFC parallel processing so large MRP calculations run on the fly.",
     highlights: [
-      "In ECC, a heavy MRP BAPI ran too slowly for large datasets, forcing a background job to pre-populate a staging table.",
-      "Re-engineered in S/4HANA using asynchronous RFC parallel processing (STARTING NEW TASK in parallel_generators, 50 records/task) with callback synchronization and 30s timeout guards.",
-      "Parallelized both multi-level BOM explosions (CS_BOM_EXPL_MAT_V2) and MRP stock/requirements reads (MD_STOCK_REQUIREMENTS_LIST_API), served through a paged RAP Custom Entity and Freestyle SAPUI5 app."
+      "In ECC, the MRP BAPI took too long on big datasets, so they scheduled a batch job to dump results into a table.",
+      "In S/4HANA, I used asynchronous RFC parallel processing (STARTING NEW TASK in parallel_generators, 50 records per task) so chunks run at the same time.",
+      "Both BOM explosion (CS_BOM_EXPL_MAT_V2) and MRP reads (MD_STOCK_REQUIREMENTS_LIST_API) run in parallel and feed the Fiori report."
     ],
-    tech: ["RFC Parallel Processing", "CS_BOM_EXPL_MAT_V2", "MD_STOCK_REQUIREMENTS_LIST_API", "RAP Custom Entity", "SAPUI5"]
+    tech: ["Parallel Processing", "CS_BOM_EXPL_MAT_V2", "MD_STOCK_REQUIREMENTS_LIST_API", "SAPUI5"]
   },
   {
     title: "Recon Priority Monitor",
     module: "OTC",
     type: "RAP / Fiori",
-    summary: "100% backend-driven Fiori Elements Grid Table app built with Draft-enabled RAP, AMDP, and OData V4/V2 CDS annotations—zero custom frontend code.",
+    summary: "Zero-frontend Fiori app: the entire Grid Table UI is driven by backend OData V4 CDS annotations.",
     highlights: [
-      "Managed RAP Business Object (strict 2) with Draft handling, unmanaged save, optimistic locking (etag), and bound actions for bulk priority assignment.",
-      "Chose OData V4 to drive the entire Grid Table UI through CDS Metadata Extensions without custom UI5 code; simplified multi-page navigation down to a fast single-page layout.",
-      "Used AMDP pushdown plus SADL Virtual Elements (IF_SADL_EXIT_CALC_ELEMENT_READ) to compute partner details, equipment counts, status flags, and 6 header long texts via READ_TEXT."
+      "Picked OData V4 specifically so the whole UI could be built from backend annotations without writing UI5 code.",
+      "Tried multi-page UI navigation first — felt like coding a full standard app for a custom report, so I pulled it back to a clean single-page layout.",
+      "Used SADL Virtual Elements for fields that don't sit directly in a table (like long texts coming from READ_TEXT) plus AMDP for heavy counts."
     ],
-    tech: ["OData V4 / V2", "RAP (Draft)", "CDS Annotations", "AMDP", "SADL Virtual Elements"]
+    tech: ["OData V4", "CDS Annotations", "Virtual Elements", "AMDP", "RAP Draft"]
   },
   {
     title: "Portal User Maintenance App",
     module: "OTC",
     type: "RAP / Fiori",
-    summary: "Modern 3-tab Fiori maintenance app replacing legacy SM30 / dedicated TCode table maintenance for Portal, Customer, and Vendor users.",
+    summary: "A dedicated Fiori maintenance app replacing SM30 and custom TCodes for portal user tables.",
     highlights: [
-      "Built on sap.f.DynamicPage with FilterBar, SegmentedButton tabs (General, Customer, Vendor Portal Users), and a single schema-mapped controller supporting multi-entity Create/Edit/Delete.",
-      "Integrated sap.ui.table.Table (Grid Table with MultiToggle), sap.m.p13n.Engine View/Column personalization, and client-side Excel export (sap.ui.export.Spreadsheet).",
-      "Bound to OData V2 with $batch and TwoWay binding, maintaining clean dirty/deleted row buffers for mass saves."
+      "Same job as SM30 — maintaining General, Customer, and Vendor portal users — just moved into a 3-tab Fiori app.",
+      "Grid Table with column personalization (p13n Engine), multi-select, Excel export, and OData V2 $batch saves."
     ],
-    tech: ["SAPUI5", "p13n Engine", "Grid Table", "OData V2 ($batch)", "Excel Export"]
+    tech: ["SAPUI5", "Grid Table", "p13n Engine", "OData V2", "Excel Export"]
   },
   {
     title: "Credit & Debit Memo Flexible Workflows",
     module: "OTC",
     type: "Workflow",
-    summary: "Extended S/4HANA Flexible Workflows (WS02000029 & WS01800202) using Custom Logic BAdIs and dynamic Responsibility Management.",
+    summary: "Approval workflows for Credit & Debit Memo Requests using Custom Logic BAdIs and Responsibility Rules.",
     highlights: [
-      "Implemented IF_SD_APM_SET_APPROVAL_REASON for approval triggers and SWF_PROCESS_WORKFLOW_CONDITION BAdIs evaluating net-value brackets (<1.5K, 1.5K–3K, 3K–20K, 20K–50K, >50K) and order-reason rules.",
-      "Used RSM_ES_RESPONSIBILITY_RULE (Manage Responsibility Rules & Contexts) to resolve approvers dynamically into My Inbox (F2353) without manual approver table maintenance.",
-      "Lesson learned: renaming an active rule in Manage Responsibility Rules locks its lifecycle actions (publish/delete)—always validate naming before activation."
+      "Biggest piece was Custom Logic BAdIs (value brackets and order reasons) deciding when approval triggers.",
+      "Manage Responsibility Rules handles the dynamic agents (the modern equivalent of Classical Workflow agents), linked via Manage Responsibility Contexts so nobody has to maintain approvers manually.",
+      "Learned the hard way: I once renamed an active rule in Manage Responsibility Rules and locked it completely — couldn't publish or delete it after that."
     ],
-    tech: ["Flexible Workflow", "Custom Logic BAdI", "Responsibility Rules", "Responsibility Contexts", "My Inbox (F2353)"]
+    tech: ["Flexible Workflow", "Custom Logic BAdI", "Responsibility Rules", "My Inbox (F2353)"]
   },
   {
     title: "Order Monitor App",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "End-to-end reconditioning monitor on a flat RAP Custom Entity with AVC configuration details and merged PDF spooling.",
+    summary: "Monitors the full reconditioning flow, shows AVC model-level data, and merges all PDFs into one spool.",
     highlights: [
-      "Merges 3 Adobe Form PDF streams (Summary, Detail, and Production Order) into a single combined PDF using CL_RSPO_PDF_MERGE and ADS_CREATE_PDF_SPOOLJOB.",
-      "Enriches Advanced Variant Configuration (AVC) characteristics via VC_I_GET_CONFIGURATION (with header-to-child fallback), READ_TEXT, and STATUS_TEXT_EDIT.",
-      "Redesigned from Master-Detail into a flat Unmanaged RAP Custom Entity with on-demand PDF stream preview actions and print-tracking updates."
+      "Built on a flat Unmanaged RAP Custom Entity so operators see the whole reconditioning process in one place.",
+      "Pulls AVC model-level characteristics via VC_I_GET_CONFIGURATION with header-to-child fallback.",
+      "Merges 3 Adobe Form PDFs (Summary, Detail, Production Order) into a single combined PDF using CL_RSPO_PDF_MERGE and ADS_CREATE_PDF_SPOOLJOB."
     ],
-    tech: ["Unmanaged RAP CE", "CL_RSPO_PDF_MERGE", "AVC", "Adobe Forms", "SAPUI5"]
+    tech: ["Unmanaged RAP CE", "CL_RSPO_PDF_MERGE", "AVC", "Adobe Forms"]
   },
   {
     title: "Pink Sheet App",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "All-in-one shop-floor execution app: Confirmation, Goods Issue, Goods Receipt, Delivery, email dispatch, and Sales Order rolling comments.",
+    summary: "One screen that fires Confirmation, Goods Issue, Goods Receipt, Delivery, email PDFs, and rolling comments.",
     highlights: [
-      "Executes end-to-end production transactions with commit/rollback safety: BAPI_PRODORDCONF_CREATE_TT, BAPI_GOODSMVT_CREATE (Mvt 261/101), BAPI_OUTB_DELIVERY_CREATE_SLS, and EWM PMR staging.",
-      "Implements rolling comments persisted directly as Sales Order long text via READ_TEXT, SAVE_TEXT, and COMMIT_TEXT.",
-      "Generates and dispatches Adobe Form PDFs as email attachments via CL_BCS (Base64 decode + xstring-to-binary conversion)."
+      "Runs the whole chain from a single app: BAPI_PRODORDCONF_CREATE_TT, BAPI_GOODSMVT_CREATE (261/101), and BAPI_OUTB_DELIVERY_CREATE_SLS.",
+      "Rolling comments are stored as Sales Order long text via READ_TEXT, SAVE_TEXT, and COMMIT_TEXT.",
+      "Also sends generated Adobe Form PDFs as email attachments through CL_BCS."
     ],
-    tech: ["Unmanaged RAP CE", "BAPI_PRODORDCONF", "BAPI_GOODSMVT_CREATE", "SAVE_TEXT / READ_TEXT", "CL_BCS"]
+    tech: ["BAPI_PRODORDCONF", "BAPI_GOODSMVT_CREATE", "SAVE_TEXT / READ_TEXT", "CL_BCS"]
   },
   {
     title: "Planning BOM",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Deletes and recreates calculated planning BOMs—migrating away from fragile ECC IDoc creation to direct S/4HANA BOM APIs.",
+    summary: "Deletes old planning BOMs and creates fresh ones from new calculations — moved from ECC IDocs to S/4 BAPIs.",
     highlights: [
-      "Replaced ECC's legacy IDoc-based BOM creation pattern with direct CSAP_MAT_BOM_DELETE and CSAP_MAT_BOM_CREATE calls wrapped with CALO_INIT_API / CALO_LOG_READ_MESSAGES.",
-      "Explodes multi-level BOM hierarchies via CS_BOM_EXPL_MAT_V2_RFC while handling external VALID_FROM formatting and UoM mapping cleanly.",
-      "Memorable testing lesson: double-check functional test-data safety before executing delete-and-recreate BOM flows."
+      "In ECC they used IDocs to create BOMs, which was a real headache to maintain. In S/4 I switched to direct CSAP_MAT_BOM_DELETE / CSAP_MAT_BOM_CREATE calls.",
+      "While testing, I actually deleted an important BOM because that's what functional gave as test data — good lesson on verifying test data first."
     ],
-    tech: ["CSAP_MAT_BOM_CREATE", "CSAP_MAT_BOM_DELETE", "IDoc → API Migration", "RAP", "OO-ABAP"]
+    tech: ["CSAP_MAT_BOM_CREATE", "CSAP_MAT_BOM_DELETE", "IDoc → BAPI", "RAP"]
   },
   {
     title: "Parts Request & Parts Return",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Shop-floor app supporting bulk component additions, EWM staging, and returns—resolved a BAPI zero-return block via OPJB config.",
+    summary: "Shop-floor app for requesting (even in bulk) and returning parts — fixed a zero-return error in OPJB.",
     highlights: [
-      "Handles bulk component additions with order locking, CO_XT_COMPONENT_ADD / CO_ZV_ORDER_POST, and EWM staging via BAPI_PRODORD_WM_MAT_STAGING.",
-      "Manages component return/reduction flows including warehouse task creation (/SCWM/TO_CREATE) and safe rollback handling.",
-      "Resolved a blocking BAPI error when returning quantities to zero cleanly through message-control configuration (OPJB) instead of hardcoding workarounds."
+      "Floor users request parts in bulk (CO_XT_COMPONENT_ADD + EWM staging) or return unused stock (/SCWM/TO_CREATE).",
+      "Calling the BAPI to drop a return quantity to zero threw a blocking error. Instead of hacking ABAP code, I fixed it by adjusting message control in OPJB."
     ],
-    tech: ["CO_XT_COMPONENT_ADD", "/SCWM/TO_CREATE", "OPJB Message Control", "RAP", "SAPUI5"]
+    tech: ["CO_XT_COMPONENT_ADD", "/SCWM/TO_CREATE", "OPJB", "SAPUI5"]
   },
   {
     title: "Helmet Discrepancy Classical Workflow",
     module: "MPP / PP",
     type: "Workflow",
-    summary: "Built a Classical ABAP Workflow for Count & Condition / Sales Order discrepancy handling (complete and transport-ready, pending rollout).",
+    summary: "Classical ABAP Workflow built for Count & Condition vs. Sales Order discrepancies — built and ready, not yet used.",
     highlights: [
-      "Designed and implemented Classical Workflow triggers and handling steps for individual helmet reconditioning discrepancies.",
-      "Packaged paired Workbench and Customizing transports cleanly for future activation."
+      "Built the trigger and handling logic for individual helmet discrepancy cases.",
+      "Transports are paired and ready whenever the team turns it on."
     ],
-    tech: ["Classical Workflow", "OO-ABAP", "SE09 / SE10", "PP / SD"]
+    tech: ["Classical Workflow", "OO-ABAP", "SE09 / SE10"]
   },
   {
     title: "EWM RF Packing & BarTender Labeling",
     module: "EWM",
     type: "RFUI",
-    summary: "Iterative standard EWM RF packing screen enhancement evolving across 4 weekly releases—HU packing, bulk mode, serials, and multi-line stock.",
+    summary: "Standard EWM RF screen enhancement that grew a new twist every single week.",
     highlights: [
-      "Week 1: Added custom packing action assigning HUs via /SCWM/CL_WM_PACKING and writing BarTender label files directly to AL11 (OPEN DATASET / TRANSFER).",
-      "Week 2: Extended screen for bulk pre-existing empty HU packing keyed via /SCWM/IDENT.",
-      "Week 3: Added automated serial-number capture inside RF loop screens with cursor auto-advance.",
-      "Week 4: Replaced single-record reads with multi-stock FOR ALL ENTRIES lookups across /SCWM/AQUA and /SCWM/QUAN to support multi-line deliveries."
+      "Week 1: simple custom Pack button — assign HUs (/SCWM/CL_WM_PACKING) and drop a BarTender label file in AL11.",
+      "Week 2: now they want bulk packing too.",
+      "Week 3: automate serial-number selection inside the RF loop screen.",
+      "Week 4: one delivery came in with multiple line items and the old code used SELECT SINGLE — had to rewrite stock lookups with FOR ALL ENTRIES across /SCWM/AQUA and /SCWM/QUAN."
     ],
-    tech: ["/SCWM/CL_WM_PACKING", "RFUI (16×20)", "AL11", "HU & Serial Mgmt", "EWM Enhancement"]
+    tech: ["/SCWM/CL_WM_PACKING", "RFUI (16×20)", "AL11", "Serial Numbers"]
   },
   {
     title: "RF Group / Ungroup Production Orders",
     module: "MPP / PP",
     type: "RFUI",
-    summary: "RFUI transaction and Fiori-ready backend enabling shop-floor operators to group and ungroup production orders rapidly.",
+    summary: "Shop-floor RF transaction for grouping and ungrouping production orders on the fly.",
     highlights: [
-      "Built 2-step RFUI interaction flow plus RAP Custom Entity behavior layer.",
-      "Updates production order grouping attributes via BAPI_PRODORD_CHANGE with explicit commit/rollback safety."
+      "2-step RFUI screen plus a RAP Custom Entity layer.",
+      "Updates order grouping fields via BAPI_PRODORD_CHANGE with proper commit/rollback."
     ],
-    tech: ["RFUI", "RAP Custom Entity", "BAPI_PRODORD_CHANGE", "PP / WM"]
+    tech: ["RFUI", "RAP Custom Entity", "BAPI_PRODORD_CHANGE"]
   },
   {
     title: "RF Equipment Reconfiguration & Recon Move",
     module: "MPP / PP",
     type: "RFUI",
-    summary: "Revamped RFUI transaction resolving RFID → Equipment → Player Partner links and updating serial equipment records safely.",
+    summary: "Revamped RF transaction walking RFID → Equipment → Player BP and updating serial equipment data.",
     highlights: [
-      "Traces equipment and player Business Partner chains across EQUI, IHPA, and BUT000.",
-      "Validates material mismatches against configurable materials and updates Equipment Serial Data via BAPI_ITOB structures without altering KMATN."
+      "Traces the link across EQUI, IHPA, and BUT000 and checks for material mismatches against the configurable material.",
+      "Updates Equipment Serial Data via BAPI_ITOB without touching the configurable material itself."
     ],
-    tech: ["RFUI", "BAPI_ITOB", "Equipment / RFID", "Business Partner"]
+    tech: ["RFUI", "BAPI_ITOB", "EQUI / IHPA / BUT000"]
   },
   {
     title: "Production Order Form — Traditional Helmets",
     module: "MPP / PP",
     type: "Form",
-    summary: "S/4HANA Production Order form for traditional helmets with dynamic TVARVC-driven rules and AVC-linked field mappings.",
+    summary: "Traditional helmet Production Order form migrated to S/4HANA with TVARVC flags and AVC field mapping.",
     highlights: [
-      "Translated ECC form layout and field logic into S/4HANA Adobe/OTF output.",
-      "Added TVARVC-driven configuration flexibility and analysed custom production table dependencies."
+      "Built the layout and field mappings from ECC logic.",
+      "Added TVARVC-based config switches and mapped out AVC-dependent fields."
     ],
-    tech: ["Adobe Forms", "TVARVC", "AVC", "PP"]
+    tech: ["Adobe Forms", "TVARVC", "AVC"]
   },
   {
     title: "Consumer Business Demand Planning (Datasphere)",
     module: "MPP / PP",
     type: "RAP / Fiori",
-    summary: "Replaced legacy ECC consumer planning output with S/4HANA & SAP Datasphere-aligned planning functionality.",
+    summary: "S/4HANA replacement for legacy ECC consumer planning output.",
     highlights: [
-      "Enabled streamlined Demand Planning analysis and reporting in S/4HANA without legacy ECC planning bottlenecks.",
-      "Delivered backend data provisioning and Fiori reporting support aligned with functional planning requirements."
+      "Built the Fiori app side for the S/4HANA / Datasphere Demand Planning design.",
+      "Got through UT and FUT cleanly in a couple of weeks."
     ],
-    tech: ["S/4HANA", "SAP Datasphere", "Demand Planning", "Fiori"]
+    tech: ["S/4HANA", "SAP Datasphere", "Fiori"]
   },
   {
     title: "S/4HANA → Business Objects Material Doc Sync",
     module: "MPP / PP",
     type: "Interface",
-    summary: "Daily batch synchronization capturing 101, 261, and select 201 material movements from S/4HANA into SAP Business Objects reporting.",
+    summary: "Daily batch job syncing 101, 261, and select 201 material movements to SAP Business Objects.",
     highlights: [
-      "Supports outbound inventory and sales history feeds required by Demand Planning and downstream analytics.",
-      "Coordinated LIS/copy-management dependencies alongside Planning BOM reports."
+      "Covers outbound stock and sales history feeds used by Demand Planning.",
+      "Tied into the Planning BOM table dependencies and tested alongside copy management."
     ],
-    tech: ["Batch Interface", "Material Movements", "101 / 261 / 201", "Planning BOM"]
+    tech: ["Batch Report", "101 / 261 / 201", "LIS / Planning BOM"]
   },
   {
     title: "Consumer Sales / Product Buy Report",
     module: "OTC",
     type: "RAP / Fiori",
-    summary: "Co-developed S/4HANA Consumer Sales reporting app delivering modern Product Buy analytics in Fiori.",
+    summary: "Co-developed Consumer Sales / Product Buy report in S/4HANA.",
     highlights: [
-      "Collaborated on backend S/4HANA data retrieval and UI5/Fiori refinements through FUT observation cycles.",
-      "Addressed obsolete ECC AFS dependencies with modern S/4HANA planning/MRP API patterns."
+      "Worked alongside a teammate on backend data logic and Fiori updates through FUT observation rounds.",
+      "Swapped out obsolete ECC AFS table reads for S/4HANA MRP/planning APIs."
     ],
-    tech: ["OData V2", "SAPUI5", "S/4HANA Remediation", "Consumer Sales"]
+    tech: ["OData V2", "SAPUI5", "S/4HANA"]
   },
   {
     title: "Addresses – DataHub (IDoc & CPI)",
     module: "OTC",
     type: "Interface",
-    summary: "Co-developed standard IDoc-to-CPI outbound address integration feeding external DataHub systems.",
+    summary: "Co-developed outbound address feed to DataHub using a standard IDoc and CPI.",
     highlights: [
-      "Achieved cleanly using standard SAP IDoc architecture rather than unnecessary custom extensions.",
-      "Debugged outbound IDoc triggering and validated end-to-end CPI file placement."
+      "Kept it standard instead of building a custom interface — debugged why the IDoc wasn't triggering and tested file placement with CPI."
     ],
-    tech: ["Standard IDoc", "SAP CPI", "DataHub", "OTC"]
+    tech: ["Standard IDoc", "SAP CPI", "DataHub"]
   },
   {
     title: "Dunning Notices — SmartForms to Adobe Forms",
     module: "RTR",
     type: "Form",
-    summary: "Reverse-engineered 3 FBMP-configured ECC SmartForms (4 dunning levels) and consolidated them into 2 OOP-architected S/4HANA Adobe Forms.",
+    summary: "One of my favorite forms: analysed 3 FBMP SmartForms (4 levels) and merged them into 2 S/4HANA Adobe Forms.",
     highlights: [
-      "Extracted logic embedded inside legacy SmartForm table/text code blocks (mixing SO10 texts and hardcoded strings).",
-      "Consolidated 3 ECC forms (2 US + 1 bilingual Canada) into 2 S/4HANA Adobe/BRF+ forms using a clean Facade + Data Provider / Item Handler / Text Handler OOP design.",
-      "Built BTE 1040 print/email routing: ADR6/ADRT lookup, clerk sender, 130-char multi-recipient handling, SO10 mail body, dynamic PDF attachment, and physical print fallback."
+      "In ECC, nothing lived in a clean routine — logic sat inside code blocks right above table/text nodes, mixing SO10 texts and hardcoded strings.",
+      "Merged 3 forms into 2 Adobe Forms (US vs. bilingual Canada) by handling the A/B differences in interface initialization with a clean Facade OOP split.",
+      "Hit a wall getting Dunning output to accept my custom form, so I copied a standard dunning form, matched its import interface signature, and wired BTE 1040 for PDF email + print fallback."
     ],
-    tech: ["Adobe Forms", "OOP Facade Pattern", "BTE 1040", "FBMP", "SO10"]
+    tech: ["Adobe Forms", "FBMP", "BTE 1040", "SO10", "OOP Facade"]
   },
   {
     title: "Financial Plan Converter App",
     module: "RTR",
     type: "RAP / Fiori",
-    summary: "First-ever pure-frontend Fiori app (zero custom backend) converting column-based templates into row-based data for standard app F1711.",
+    summary: "My very first Fiori app — no backend at all. Just flips column data into row format for F1711.",
     highlights: [
-      "Built purely in SAPUI5 with no custom backend dependency—fast, lightweight, and easy to maintain.",
-      "Transforms column-oriented finance planning sheets into the exact row-based upload format accepted by standard SAP app F1711."
+      "Pure SAPUI5 utility with zero custom backend code.",
+      "Takes column-based financial plan sheets and reshapes them into the row format standard app F1711 expects."
     ],
-    tech: ["SAPUI5", "Pure Frontend", "Template Transform", "F1711", "BAS"]
+    tech: ["SAPUI5", "Pure Frontend", "F1711"]
   },
   {
     title: "MTO Purchasing Dashboard (TCode-as-a-Tile)",
     module: "PTP",
     type: "Interface",
-    summary: "Central Make-to-Order PR-to-PO cockpit exposed as a Fiori TCode-as-a-Tile supporting both interactive monitoring and unattended batch runs.",
+    summary: "One of my favorites — not a Fiori app, a TCode-as-a-Tile running the whole MTO PR-to-PO flow.",
     highlights: [
-      "Unified PR-to-PO engine calling BAPI_PO_CREATE1, BAPI_PO_CHANGE, and BAPI_REQUISITION_DELETE across US and Canada modes.",
-      "Detects sy-batch automatically to suppress interactive popups during scheduled background conversions.",
-      "Enhanced goods-receipt pricing via IF_EX_MB_DOCUMENT_BADI (Mvt 101 special-stock E), triggering async background updates without blocking material postings."
+      "Works both as an interactive dashboard and a background job (detects sy-batch to skip popups) converting PRs to POs via BAPI_PO_CREATE1 / BAPI_PO_CHANGE.",
+      "Also triggers async Canadian PO price updates post-GR through IF_EX_MB_DOCUMENT_BADI (Mvt 101 special-stock E)."
     ],
-    tech: ["BAPI_PO_CREATE1", "IF_EX_MB_DOCUMENT_BADI", "TCode-as-a-Tile", "Background Jobs", "MM / PTP"]
+    tech: ["TCode-as-a-Tile", "BAPI_PO_CREATE1", "IF_EX_MB_DOCUMENT_BADI", "sy-batch"]
   },
   {
     title: "Dynamic Inventory Check Proxy",
     module: "PTP",
     type: "Interface",
-    summary: "Co-developed ABAP Proxy integration performing live vendor inventory checks during Purchase Order creation.",
+    summary: "Co-developed ABAP Proxy interface called during PO creation to check live vendor inventory.",
     highlights: [
-      "Integrated outbound/inbound proxy classes with the Make-to-Order purchasing flow.",
-      "Validated real-time stock responses before committing PO creation."
+      "Wired the proxy call into the Make-to-Order purchasing flow so buyers see live stock during PO creation."
     ],
-    tech: ["ABAP Proxy", "S/4HANA Integration", "MM / PTP", "PO Creation"]
+    tech: ["ABAP Proxy", "PTP / MM", "PO Creation"]
   },
   {
     title: "Production Cost Update to PO (PO–SO Scenario)",
     module: "PTP",
     type: "Enhancement",
-    summary: "Co-developed enhancement synchronizing production cost updates back to linked Purchase Orders in intercompany PO–SO flows.",
+    summary: "Co-developed enhancement pushing production cost updates back to linked POs in PO–SO scenarios.",
     highlights: [
-      "Supports accurate cost alignment between production execution and Make-to-Order procurement.",
-      "Collaborated across functional teams to validate PO–SO pricing scenarios."
+      "Built alongside a teammate for intercompany PO–SO cost updates; wrapped dev and moved into FUT."
     ],
-    tech: ["Enhancement", "PO–SO Intercompany", "MM / PP", "ABAP"]
+    tech: ["Enhancement", "PO–SO", "MM / PP"]
   },
   {
     title: "OTC / Hybris Interfaces (Support)",
     module: "OTC",
     type: "Interface",
-    summary: "Supported minor fixes and edge-case troubleshooting across OTC and Hybris integration objects.",
+    summary: "Didn't build these from scratch — mostly jumped in to fix small errors and edge cases.",
     highlights: [
-      "Investigated and resolved small production/testing errors to keep integration flows moving smoothly."
+      "Picked up small bugs and testing fixes to help keep the OTC/Hybris flows moving."
     ],
-    tech: ["OData V2", "RFC / BAPI", "Troubleshooting", "OTC"]
+    tech: ["OData V2", "RFC / BAPI", "Bug Fixes"]
   },
   {
     title: "Sales Order–to–Decal Order Enhancement",
     module: "OTC",
     type: "Enhancement",
-    summary: "Resilient S/4HANA background batch report linking Reconditioning and Decal Sales Orders bidirectionally via BAPI_SALESORDER_CHANGE.",
+    summary: "Batch job replacing the old ECC report that cross-updated the reference field between Recon SO and Decal SO.",
     highlights: [
-      "Parses Sales Order header long texts via READ_TEXT with PCRE regex to detect linked 8–10 digit order numbers bidirectionally.",
-      "Updates the collective/reference field via BAPI_SALESORDER_CHANGE with overwrite protection, self-reference guards, and rolling date ranges under sy-batch.",
-      "Includes 3-attempt lock-retry logic (2s backoff for V1 042 / MC 601), rollback safety, simulation mode, and structured SM37 job logs."
+      "Reads SO header long texts (READ_TEXT + regex) to find linked orders in both directions and updates the collective/reference field via BAPI_SALESORDER_CHANGE.",
+      "Added rolling yesterday-to-today date logic under sy-batch, overwrite guards, and 3-attempt lock-retry (V1 042 / MC 601) with 2s backoff."
     ],
-    tech: ["BAPI_SALESORDER_CHANGE", "READ_TEXT & Regex", "Lock-Retry Logic", "SM36 / SM37", "SD / OTC"]
+    tech: ["BAPI_SALESORDER_CHANGE", "READ_TEXT & Regex", "Lock-Retry", "SM36 / SM37"]
   }
 ];
 
