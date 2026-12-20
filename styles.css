@@ -1097,9 +1097,10 @@ body {
   }
 
   .ats-role-sub {
-    font-size: 8.4pt;
+    font-size: 7.9pt;
     color: #444;
     margin-bottom: 3pt;
+    white-space: nowrap;
   }
 
   .ats-section ul {
