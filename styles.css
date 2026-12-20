@@ -1067,8 +1067,20 @@ body {
 
   .ats-contact {
     margin: 2pt 0 0;
-    font-size: 8.5pt;
+    font-size: 8.4pt;
     color: #333;
+  }
+
+  .ats-portfolio {
+    margin: 2.5pt 0 0;
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #0057d2;
+  }
+
+  .ats-portfolio a {
+    color: #0057d2;
+    text-decoration: none;
   }
 
   .ats-section {
